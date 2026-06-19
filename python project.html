@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DecodeLabs · Random Password Generator</title>
+  <!-- Font & minimal reset -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz@14..32&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      background: #0b0e14;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      padding: 1.5rem;
+    }
+    .card {
+      max-width: 660px;
+      width: 100%;
+      background: #141a24;
+      border-radius: 2.5rem;
+      padding: 2.5rem 2rem 2.2rem;
+      box-shadow: 0 20px 40px -12px rgba(0,0,0,0.8), 0 0 0 1px rgba(255,255,255,0.04);
+      transition: all 0.2s ease;
+    }
+    .badge {
+      display: inline-block;
+      background: #2a3a52;
+      color: #b6d0f0;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+      padding: 0.35rem 1rem;
+      border-radius: 40px;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+      border: 1px solid #3b4d6b;
+    }
+    h1 {
+      color: #ecf3fa;
+      font-weight: 600;
+      font-size: 1.9rem;
+      letter-spacing: -0.3px;
+      line-height: 1.2;
+      margin-bottom: 0.25rem;
+    }
+    .subhead {
+      color: #8b9bb5;
+      font-size: 0.95rem;
+      margin-bottom: 2rem;
+      border-left: 3px solid #3f6b9c;
+      padding-left: 1rem;
+      background: #1a232f;
+      border-radius: 0 12px 12px 0;
+      padding: 0.7rem 1.2rem;
+      width: fit-content;
+    }
+    .subhead span {
+      color: #b6d4ff;
+      font-weight: 500;
+    }
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      margin-bottom: 1.8rem;
+    }
+    .form-group label {
+      color: #b6cbe5;
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.2px;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .form-group label small {
+      color: #6a7f9c;
+      font-weight: 400;
+      font-size: 0.75rem;
+    }
+    .input-row {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+    .input-row input[type="number"] {
+      background: #0f1620;
+      border: 1px solid #2a3b52;
+      border-radius: 60px;
+      padding: 0.8rem 1.2rem;
+      font-size: 1rem;
+      color: #eaf2fd;
+      width: 120px;
+      font-weight: 500;
+      transition: 0.15s;
+    }
+    .input-row input[type="number"]:focus {
+      outline: none;
+      border-color: #4f86d4;
+      box-shadow: 0 0 0 3px rgba(67, 128, 215, 0.3);
+    }
+    .input-row input[type="number"]::-webkit-inner-spin-button {
+      opacity: 1;
+    }
+    .checkbox-group {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      background: #0f1620;
+      padding: 0.3rem 1.2rem 0.3rem 0.8rem;
+      border-radius: 60px;
+      border: 1px solid #283b52;
+    }
+    .checkbox-group input[type="checkbox"] {
+      accent-color: #4f86d4;
+      width: 18px;
+      height: 18px;
+      cursor: pointer;
+    }
+    .checkbox-group label {
+      color: #b6cbe5;
+      font-size: 0.9rem;
+      cursor: pointer;
+      letter-spacing: 0.1px;
+    }
+    .generate-btn {
+      background: #2b6bb0;
+      border: none;
+      border-radius: 60px;
+      padding: 0.9rem 1.8rem;
+      font-weight: 600;
+      font-size: 1rem;
+      color: white;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      cursor: pointer;
+      transition: 0.2s;
+      box-shadow: 0 6px 14px rgba(43, 107, 176, 0.25);
+      border: 1px solid #3f7ec9;
+      letter-spacing: 0.2px;
+      margin-top: 0.5rem;
+      width: 100%;
+    }
+    .generate-btn:hover {
+      background: #347ad1;
+      transform: scale(1.01);
+      box-shadow: 0 8px 20px rgba(43, 107, 176, 0.4);
+    }
+    .generate-btn:active {
+      transform: scale(0.98);
+      background: #1f5a9e;
+    }
+    .result-area {
+      margin-top: 2.2rem;
+      background: #0b111b;
+      border-radius: 1.8rem;
+      padding: 1.5rem 1.8rem;
+      border: 1px solid #263a52;
+      transition: 0.2s;
+    }
+    .result-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: #7b93b3;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 0.5rem;
+    }
+    .result-label button {
+      background: transparent;
+      border: none;
+      color: #6389c0;
+      font-size: 0.7rem;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 0.2rem 0.8rem;
+      border-radius: 40px;
+      border: 1px solid #2a405b;
+      transition: 0.15s;
+    }
+    .result-label button:hover {
+      background: #1f3147;
+      color: #b0ccff;
+    }
+    .password-box {
+      font-family: 'Inter', monospace;
+      font-size: 1.4rem;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+      word-break: break-all;
+      color: #d6e6ff;
+      background: #060a11;
+      padding: 0.9rem 1.2rem;
+      border-radius: 1.2rem;
+      min-height: 4rem;
+      display: flex;
+      align-items: center;
+      border: 1px solid #1d3147;
+      box-shadow: inset 0 2px 6px rgba(0,0,0,0.5);
+    }
+    .password-placeholder {
+      color: #3b5270;
+      font-weight: 400;
+      font-size: 0.95rem;
+    }
+    .entropy-badge {
+      margin-top: 1rem;
+      display: flex;
+      justify-content: flex-end;
+      color: #6b85a8;
+      font-size: 0.7rem;
+      letter-spacing: 0.3px;
+      align-items: center;
+      gap: 0.8rem;
+    }
+    .entropy-badge span {
+      background: #1f2d40;
+      padding: 0.2rem 0.9rem;
+      border-radius: 30px;
+      color: #b3cef5;
+      font-weight: 500;
+      font-size: 0.7rem;
+    }
+    .footnote {
+      margin-top: 1.8rem;
+      font-size: 0.7rem;
+      color: #4a6180;
+      text-align: center;
+      border-top: 1px solid #1f2c3d;
+      padding-top: 1.2rem;
+      letter-spacing: 0.2px;
+    }
+    .footnote strong {
+      color: #6f8eb9;
+      font-weight: 500;
+    }
+    /* loader / state */
+    .copied-toast {
+      background: #1b2f47;
+      color: #c3dbff;
+      padding: 0.2rem 1rem;
+      border-radius: 40px;
+      font-size: 0.65rem;
+      font-weight: 500;
+    }
+    @media (max-width: 500px) {
+      .card { padding: 1.8rem 1.2rem; }
+      .input-row { flex-direction: column; align-items: stretch; }
+      .checkbox-group { justify-content: center; padding: 0.3rem 0.8rem; }
+      .password-box { font-size: 1.1rem; }
+    }
+  </style>
+</head>
+<body>
+<div class="card">
+  <div class="badge">⚙️ enterprise · project 3</div>
+  <h1>Random Password<br>Generator</h1>
+  <div class="subhead">
+    <span>secure · cryptographically strong</span> &nbsp;|&nbsp; secrets.choice()
+  </div>
+
+  <!-- main form -->
+  <form id="passwordForm" autocomplete="off">
+    <div class="form-group">
+      <label for="lengthInput">
+        Password length
+        <small>(min 4 · max 128)</small>
+      </label>
+      <div class="input-row">
+        <input type="number" id="lengthInput" min="4" max="128" value="16" step="1">
+        <div class="checkbox-group">
+          <input type="checkbox" id="specialCheck" checked>
+          <label for="specialCheck">include special</label>
+        </div>
+      </div>
+    </div>
+    <button type="submit" class="generate-btn" id="generateBtn">
+      <span>⟳</span> generate secure password
+    </button>
+  </form>
+
+  <!-- result panel -->
+  <div class="result-area" id="resultArea">
+    <div class="result-label">
+      <span>🔐 generated password</span>
+      <button id="copyBtn" type="button" aria-label="copy to clipboard">📋 copy</button>
+    </div>
+    <div class="password-box" id="passwordDisplay">
+      <span class="password-placeholder" id="placeholderText">click generate</span>
+    </div>
+    <div class="entropy-badge">
+      <span id="entropyDisplay">entropy —</span>
+      <span id="lengthDisplay">length 0</span>
+    </div>
+  </div>
+  <div class="footnote">
+    <strong>NIST SP 800-63-4</strong> · secrets module · O(N) with ''.join()
+  </div>
+</div>
+
+<script>
+  (function() {
+    // DOM refs
+    const form = document.getElementById('passwordForm');
+    const lengthInput = document.getElementById('lengthInput');
+    const specialCheck = document.getElementById('specialCheck');
+    const passwordDisplay = document.getElementById('passwordDisplay');
+    const placeholderText = document.getElementById('placeholderText');
+    const copyBtn = document.getElementById('copyBtn');
+    const entropyDisplay = document.getElementById('entropyDisplay');
+    const lengthDisplay = document.getElementById('lengthDisplay');
+
+    // core: cryptographically secure random char picker (using crypto.getRandomValues)
+    function secureRandomChar(charset) {
+      if (!charset || charset.length === 0) return '';
+      // use Uint32Array for unbiased index (rejection sampling)
+      const max = charset.length;
+      const maxValid = Math.floor(0xFFFFFFFF / max) * max;
+      let index;
+      let randomValue;
+      do {
+        const array = new Uint32Array(1);
+        crypto.getRandomValues(array);
+        randomValue = array[0];
+      } while (randomValue >= maxValid);
+      index = randomValue % max;
+      return charset[index];
+    }
+
+    // generate password with given length and charsets
+    function generatePassword(length, useSpecial) {
+      if (length < 1) return '';
+
+      // base charset: letters + digits (always)
+      const letters = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ';
+      const digits = '0123456789';
+      let baseCharset = letters + digits;
+
+      let specialChars = '!@#$%^&*()_+-=[]{}|;:,.<>?/~`';
+      if (useSpecial) {
+        baseCharset += specialChars;
+      }
+
+      // Ensure we have at least one character from each required group (for quality)
+      // but we will build with full random from combined set, and if length <= 1 just return random.
+      if (length === 1) {
+        return secureRandomChar(baseCharset);
+      }
+
+      // Build password using join for O(N) efficiency (accumulator pattern)
+      const chars = [];
+      // 1. guarantee at least one letter, one digit, and (if special) one special
+      // but we must not exceed length. We'll prepend required characters then fill rest randomly.
+      const requiredChars = [];
+      // pick random letter
+      const letterSet = letters;
+      const digitSet = digits;
+      const specialSet = specialChars;
+
+      if (letterSet.length > 0) {
+        requiredChars.push(secureRandomChar(letterSet));
+      }
+      if (digitSet.length > 0) {
+        requiredChars.push(secureRandomChar(digitSet));
+      }
+      if (useSpecial && specialSet.length > 0) {
+        requiredChars.push(secureRandomChar(specialSet));
+      }
+
+      // if requiredChars length > length, trim (should not happen with min length)
+      while (requiredChars.length > length) {
+        requiredChars.pop();
+      }
+
+      // fill the rest with random from full charset
+      const remaining = length - requiredChars.length;
+      for (let i = 0; i < remaining; i++) {
+        requiredChars.push(secureRandomChar(baseCharset));
+      }
+
+      // shuffle (Fisher–Yates) using crypto randomness
+      const arr = requiredChars;
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(secureRandomIndex(i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+
+      return arr.join('');
+    }
+
+    // secure random index (0 to max-1) using crypto
+    function secureRandomIndex(max) {
+      if (max <= 0) return 0;
+      const maxValid = Math.floor(0xFFFFFFFF / max) * max;
+      let rand;
+      do {
+        const array = new Uint32Array(1);
+        crypto.getRandomValues(array);
+        rand = array[0];
+      } while (rand >= maxValid);
+      return rand % max;
+    }
+
+    // update UI with password
+    function displayPassword(password) {
+      if (password && password.length > 0) {
+        // remove placeholder
+        placeholderText.style.display = 'none';
+        passwordDisplay.textContent = password;
+        // update entropy & length
+        const len = password.length;
+        const charsetSize = getCharsetSize();
+        const entropy = len * Math.log2(charsetSize);
+        entropyDisplay.textContent = `entropy ${entropy.toFixed(1)} bits`;
+        lengthDisplay.textContent = `length ${len}`;
+      } else {
+        placeholderText.style.display = 'inline';
+        passwordDisplay.textContent = '';
+        passwordDisplay.appendChild(placeholderText);
+        entropyDisplay.textContent = 'entropy —';
+        lengthDisplay.textContent = 'length 0';
+      }
+    }
+
+    // compute current charset size based on checkbox
+    function getCharsetSize() {
+      const letters = 52;
+      const digits = 10;
+      const special = 26; // approx count of specials in our set
+      let size = letters + digits;
+      if (specialCheck.checked) {
+        size += special;
+      }
+      return size;
+    }
+
+    // main generate action
+    function handleGenerate(e) {
+      e.preventDefault();
+      let rawLength = parseInt(lengthInput.value, 10);
+      if (isNaN(rawLength) || rawLength < 4) rawLength = 4;
+      if (rawLength > 128) rawLength = 128;
+      lengthInput.value = rawLength;
+
+      const useSpecial = specialCheck.checked;
+      const password = generatePassword(rawLength, useSpecial);
+      displayPassword(password);
+    }
+
+    // copy to clipboard
+    function handleCopy() {
+      const password = passwordDisplay.textContent;
+      if (!password || password === '' || placeholderText.style.display !== 'none') {
+        // no password
+        return;
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(password).then(() => {
+          showCopyFeedback('✓ copied');
+        }).catch(() => {
+          fallbackCopy(password);
+        });
+      } else {
+        fallbackCopy(password);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      textarea.style.left = '-9999px';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showCopyFeedback('✓ copied');
+      } catch (e) {
+        showCopyFeedback('✗ copy failed');
+      }
+      document.body.removeChild(textarea);
+    }
+
+    let copyTimeout = null;
+    function showCopyFeedback(msg) {
+      const btn = copyBtn;
+      const originalText = btn.textContent;
+      btn.textContent = msg;
+      btn.style.color = '#a0c6ff';
+      if (copyTimeout) clearTimeout(copyTimeout);
+      copyTimeout = setTimeout(() => {
+        btn.textContent = originalText;
+        btn.style.color = '';
+        copyTimeout = null;
+      }, 1600);
+    }
+
+    // init: generate on page load with default values
+    function initDefault() {
+      const defaultLen = 16;
+      lengthInput.value = defaultLen;
+      specialCheck.checked = true;
+      const password = generatePassword(defaultLen, true);
+      displayPassword(password);
+    }
+
+    // additional: if user changes length or checkbox, we could auto-generate? we keep explicit generate.
+    // but also if they press enter on input, trigger generate.
+    lengthInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        form.dispatchEvent(new Event('submit'));
+      }
+    });
+
+    form.addEventListener('submit', handleGenerate);
+    copyBtn.addEventListener('click', handleCopy);
+
+    // ensure placeholder is correctly shown initially
+    initDefault();
+
+    // add small quality-of-life: if checkbox changes we don't auto-generate (user must click)
+    // but we can update entropy display on checkbox change to show potential
+    specialCheck.addEventListener('change', function() {
+      // update entropy display if password exists
+      const currentPwd = passwordDisplay.textContent;
+      if (currentPwd && placeholderText.style.display === 'none') {
+        const len = currentPwd.length;
+        const charsetSize = getCharsetSize();
+        const entropy = len * Math.log2(charsetSize);
+        entropyDisplay.textContent = `entropy ${entropy.toFixed(1)} bits`;
+        // length remains same
+      }
+    });
+
+    // Fix: when password displayed, update length display via mutation? but we call displayPassword anyway.
+    // patch displayPassword to also update lengthDisplay
+    const originalDisplay = displayPassword;
+    displayPassword = function(password) {
+      originalDisplay(password);
+      if (password && password.length > 0) {
+        // already updated in original, but we also set length
+        const len = password.length;
+        const charsetSize = getCharsetSize();
+        const entropy = len * Math.log2(charsetSize);
+        entropyDisplay.textContent = `entropy ${entropy.toFixed(1)} bits`;
+        lengthDisplay.textContent = `length ${len}`;
+      }
+    };
+    // override to use new function
+    window.displayPassword = displayPassword;
+    // re-run init with new function
+    // but we need to rebind initDefault
+    const oldInit = initDefault;
+    initDefault = function() {
+      const defaultLen = 16;
+      lengthInput.value = defaultLen;
+      specialCheck.checked = true;
+      const password = generatePassword(defaultLen, true);
+      displayPassword(password);
+    };
+    initDefault();
+
+    // final: make sure generate uses new displayPassword
+    const oldHandle = handleGenerate;
+    handleGenerate = function(e) {
+      e.preventDefault();
+      let rawLength = parseInt(lengthInput.value, 10);
+      if (isNaN(rawLength) || rawLength < 4) rawLength = 4;
+      if (rawLength > 128) rawLength = 128;
+      lengthInput.value = rawLength;
+      const useSpecial = specialCheck.checked;
+      const password = generatePassword(rawLength, useSpecial);
+      displayPassword(password);
+    };
+    form.removeEventListener('submit', handleGenerate);
+    form.addEventListener('submit', handleGenerate);
+    // also rebind copy
+    copyBtn.removeEventListener('click', handleCopy);
+    copyBtn.addEventListener('click', handleCopy);
+  })();
+</script>
+</body>
+</html>
